@@ -1,0 +1,78 @@
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class CustomerQueueApp {
+
+    static class Customer {
+        String name;
+        int tokenNumber;
+
+        public Customer(String name, int tokenNumber) {
+            this.name = name;
+            this.tokenNumber = tokenNumber;
+        }
+
+        @Override
+        public String toString() {
+            return "Token " + tokenNumber + ": " + name;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Queue<Customer> queue = new LinkedList<>();
+        int token = 1;
+        int choice;
+
+        System.out.println("=== Queue Based Customer Service System ===");
+
+        do {
+            System.out.println("\n1. Add Customer");
+            System.out.println("2. Serve Customer");
+            System.out.println("3. View Waiting Customers");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Customer Name: ");
+                    String name = sc.nextLine();
+                    queue.add(new Customer(name, token++));
+                    System.out.println(name + " added to queue!");
+                    break;
+
+                case 2:
+                    if (queue.isEmpty()) {
+                        System.out.println("No customers in queue!");
+                    } else {
+                        Customer served = queue.poll();
+                        System.out.println("Serving " + served);
+                    }
+                    break;
+
+                case 3:
+                    if (queue.isEmpty()) {
+                        System.out.println("Queue is empty!");
+                    } else {
+                        System.out.println("Customers waiting in queue:");
+                        for (Customer c : queue) {
+                            System.out.println(c);
+                        }
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Exiting system...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
